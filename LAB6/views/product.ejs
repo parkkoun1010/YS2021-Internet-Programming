@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>LAB6_2021141059</title>
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <script src="http://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="http://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script>
+        $(document).ready(() => {
+            $("#submitcomment").click(() => {
+                if ($("#newcomment").val().trim() !== '') {
+                    $.ajax({
+                        type: "POST",
+                        url: "/addcomment",
+                        data: {
+                            id: "<%=result[0].product_id%>",
+                            comment: $("#newcomment").val().trim()
+                        },
+                        error: function (request, status, error) {
+                            console.log("code:" + request.status + "\n" + "message:" + request.responseText + "\n" + "error:" + error);
+                        },
+                        success: function (data) {
+                            location.reload();
+                        }
+                    });
+                }
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <div class="index_wrap">
+        <header>
+            <h1>안녕하세요 둥지입니다!</h1>
+        </header>
+        <nav>
+            <div><a href="/">Main</a></div>
+            <div><a href="/login">로그인</a></div>
+            <div><a href="/signup">회원 가입</a></div>
+        </nav>
+        <div class="index_salebox">
+            <div class="product_view">
+                <div class="product_img"><img src='/<%=result[0].product_image%>'></div>
+                <div class="product_info">
+                    <div class="info_container">
+                        <p><strong>id</strong> : <%=result[0].product_id%>
+                        </p>
+                        <p><strong>title</strong> : <%=result[0].product_title%>
+                        </p>
+                        <p><strong>artist</strong> : <%=result[0].product_artist%>
+                        </p>
+                        <p><strong>price</strong> : <%=result[0].product_price%>
+                        </p>
+                        <p><strong>category</strong> : <%=result[0].product_category%>
+                        </p>
+                        <hr><br>
+                        <label for="newcomment">New Review: </label>
+                        <input type="text" id="newcomment" />
+                        <button type="button" id="submitcomment">Submit</button>
+                    </div>
+                </div>
+                <div class="comments">
+                    <table border="1">
+                        <th>Comments</th>
+                        <% infoJSON.comments.forEach(data=>{%>
+                            <tr>
+                                <td>
+                                    <%=data%>
+                                </td>
+                            </tr>
+                            <%})%>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

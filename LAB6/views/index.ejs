@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>LAB6_2021141059</title>
+    <link rel="stylesheet" type="text/css" href="main.css">
+    <script src="http://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="http://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script>
+        $(document).ready(() => {
+            $("#search").click(() => {
+                $.ajax({
+                    type: "GET",
+                    url: "/search",
+                    data:{
+                        category: $("#category").val(),
+                        query: $('#query').val()
+                    },
+                    error:function(request,status,error){
+                        console.log("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+                    },
+                    success: function (data) {
+                        $("body").html(data);
+                    }
+                });
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <div class="index_wrap">
+        <header>
+            <h1>안녕하세요 둥지입니다!</h1>
+        </header>
+        <nav>
+            <div><a href="/login">로그인</a></div>
+            <div><a href="/signup">회원 가입</a></div>
+        </nav>
+        <div class="index_salebox">
+            <div class="choices">
+                <form action="">
+                    <label>Choose a category :</label>
+                    <select id="category">
+                        <option selected>All</option>
+                        <option>hiphop</option>
+                        <option>popular music</option>
+                        <option>idol</option>
+                        <option>foriegn</option>
+                    </select>
+                    <label>Enter Search Term :</label>
+                    <input type="text" id="query">
+                    <button type="button" id="search">Filter Results</button>
+                </form>
+            </div>
+            <div class="index_shoppingcontents">
+                <h2>sale</h2>
+                <div class="index_salemain">
+                    <% result.forEach(data=>{%>
+                        <div class="item" onclick="location.href='/product/<%= data.product_id %>'">
+                            <img src=<%= data.product_image %>>
+                            <%= data.product_title%>
+                        </div>    
+                    <%})%>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+# 의존성 라이브러리
+node_modules/
+
+# 로그 파일
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 데이터베이스 파일
+*.db
+*.sqlite
+
+# 운영체제 임시 파일
+.DS_Store
+Thumbs.db
+
+# 환경 변수 (보안)
+.env
